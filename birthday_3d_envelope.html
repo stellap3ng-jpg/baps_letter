@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9edf0">
+<title>A Birthday Letter ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root{
+  --rose:#d99cab; --rose-deep:#b97589; --rose-light:#f0cbd2;
+  --paper:#fffaf0; --ink:#68565a; --muted:#ad8790;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:'DM Sans',sans-serif; overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 18% 18%,#fff8f8 0,transparent 36%),
+    radial-gradient(ellipse at 85% 78%,#f3dfe4 0,transparent 38%),
+    #f8edf0;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(#c995a2 .65px,transparent .65px);
+  background-size:17px 17px;
+}
+button{font:inherit}
+#intro{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:35px 18px 55px;text-align:center;
+  transition:opacity .8s ease,transform .8s ease;
+}
+#intro.leaving{opacity:0;transform:translateY(-24px);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#b98694}
+h1.hero{
+  font:400 clamp(36px,7vw,57px)/1.12 'Playfair Display',serif;
+  color:#986879;margin:16px 0 8px;
+}
+.subtitle{font:26px 'Caveat',cursive;color:#b78391;margin:0 0 18px}
+.instruction{font-size:11px;letter-spacing:2px;color:#b78391;margin-top:30px;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.48}}
+.stage{width:min(440px,94vw);height:300px;position:relative;display:grid;place-items:center;perspective:1100px;isolation:isolate}
+.sparkle{position:absolute;color:#c98c9d;font-size:23px;animation:twinkle 2.8s ease-in-out infinite}
+.s1{left:5%;top:20%}.s2{right:7%;top:12%;animation-delay:.8s}.s3{right:12%;bottom:9%;animation-delay:1.4s}.s4{left:11%;bottom:15%;animation-delay:.4s}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(-8deg)}50%{opacity:1;transform:scale(1.15) rotate(12deg)}}
+.envelope-wrap{
+  width:min(340px,80vw);height:218px;position:relative;transform-style:preserve-3d;
+  animation:float 3.8s ease-in-out infinite;cursor:pointer;outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.envelope-wrap:focus-visible{filter:drop-shadow(0 0 5px #b97589)}
+@keyframes float{0%,100%{transform:translateY(0) rotateX(1deg)}50%{transform:translateY(-10px) rotateX(-1deg)}}
+.env-shadow{position:absolute;left:8%;right:8%;height:28px;bottom:-18px;border-radius:50%;background:#a66e7b40;filter:blur(13px);transform:rotateX(65deg);transition:all .8s}
+.env-back{
+  position:absolute;inset:0;border-radius:7px;
+  background:linear-gradient(145deg,#eac0c9,#d998a8);
+  box-shadow:0 22px 40px #9568752b, inset 0 1px 2px #fff8;
+  transform:translateZ(-2px);
+}
+.letter-peek{
+  position:absolute;z-index:2;left:8%;width:84%;height:178px;bottom:15px;
+  padding:18px 15px;background:linear-gradient(110deg,#fffdf7,#f8efdf);
+  border:1px solid #eadfce;border-radius:3px;
+  box-shadow:0 4px 12px #77505b20;
+  transform:translateY(0) translateZ(-1px);
+  transition:transform 1.15s cubic-bezier(.2,.8,.2,1);
+  color:#b27d8b;font:22px 'Caveat',cursive;
+}
+.letter-peek:before{content:"";position:absolute;left:13px;right:13px;top:51px;height:1px;background:#eadbd1;box-shadow:0 24px #eadbd1,0 48px #eadbd1}
+.env-front{
+  position:absolute;inset:0;z-index:4;border-radius:5px;overflow:hidden;
+  background:linear-gradient(145deg,#efc8d0,#dfa6b4);
+  clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);
+  transform:translateZ(8px);
+}
+.env-front:before,.env-front:after{content:"";position:absolute;inset:0}
+.env-front:before{
+  background:linear-gradient(135deg,#e8b6c1,#d995a6);
+  clip-path:polygon(0 0,50% 57%,0 100%);
+}
+.env-front:after{
+  background:linear-gradient(225deg,#f1cbd2,#dca0af);
+  clip-path:polygon(100% 0,50% 57%,100% 100%);
+}
+.bottom-fold{
+  position:absolute;inset:0;z-index:5;transform:translateZ(10px);
+  background:linear-gradient(160deg,#e6aebc,#d58fa1);
+  clip-path:polygon(0 100%,50% 48%,100% 100%);
+  filter:drop-shadow(0 -2px 2px #a76b7b22);
+}
+.flap{
+  position:absolute;left:0;top:0;width:100%;height:125px;z-index:8;
+  transform-origin:50% 0%;transform:rotateX(0deg) translateZ(12px);
+  transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1);
+}
+.flap-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  background:linear-gradient(155deg,#f2d0d6,#d99cab);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  filter:drop-shadow(0 5px 5px #9b657322);
+}
+.flap-back{
+  position:absolute;inset:0;backface-visibility:hidden;transform:rotateX(180deg);
+  background:linear-gradient(160deg,#f8e3e5,#e8bbc5);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.seal{
+  position:absolute;z-index:10;left:50%;top:106px;transform:translateX(-50%) translateZ(24px);
+  width:49px;height:49px;border-radius:50%;display:grid;place-items:center;
+  color:#fff1f3;font-size:22px;
+  background:radial-gradient(circle at 32% 25%,#d89aab,#a95f77 72%);
+  border:2px solid #e8b7c3;box-shadow:0 4px 9px #8f52634d,inset 0 1px 3px #fff7;
+  transition:opacity .35s,transform .45s;
+}
+.seal:after{content:"";position:absolute;inset:5px;border:1px solid #f5dce2a8;border-radius:50%}
+#intro.opening .flap{transform:rotateX(180deg) translateZ(12px)}
+#intro.opening .seal{opacity:0;transform:translateX(-50%) translateZ(24px) scale(.25) rotate(25deg)}
+#intro.opening .letter-peek{transform:translateY(-125px) translateZ(18px)}
+#intro.opening .env-shadow{transform:scale(.88) rotateX(65deg);opacity:.6}
+#intro.opening .envelope-wrap{animation:none}
+#intro.opening .env-front{transition:filter .7s;filter:brightness(1.03)}
+/* Letter reveal */
+#letter-section{display:none;min-height:100vh;padding:48px 16px 85px;opacity:0;transition:opacity .9s}
+#letter-section.visible{display:block}
+#letter-section.show{opacity:1}
+.paper{
+  width:min(720px,100%);margin:0 auto;position:relative;overflow:hidden;
+  padding:clamp(28px,7vw,68px);
+  background:
+    linear-gradient(#fffdf8f2,#fffdf8f2),
+    repeating-linear-gradient(0deg,#f7eddf 0,#f7eddf 1px,#fffaf0 1px,#fffaf0 33px);
+  border:1px solid #eee2d5;border-radius:4px;
+  box-shadow:0 18px 65px #966c7722,0 2px 7px #966c7710;
+  animation:paperArrive 1s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes paperArrive{from{transform:translateY(28px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.paper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#b79a83 .55px,transparent .55px);background-size:8px 8px}
+.corner{position:absolute;color:#e3bac3;font-size:35px;opacity:.8}
+.c1{top:12px;right:20px}.c2{bottom:12px;left:20px;transform:rotate(180deg)}
+.paper-date{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b68a94}
+.paper h2{font:400 clamp(36px,7vw,53px)/1.13 'Playfair Display',serif;color:#9e6d7c;margin:24px 0 8px}
+.paper .subtitle2{font:26px 'Caveat',cursive;color:#bb8795;margin:0 0 34px}
+.letter-copy{font:17px/2 'Playfair Display',serif;color:#66585a;position:relative}
+.letter-copy p{margin:0 0 24px}
+.letter-copy .script{font:27px/1.5 'Caveat',cursive;color:#a66f80}
+.ornament{text-align:center;color:#d4a0ad;letter-spacing:9px;margin:36px 0;font-size:17px}
+.signature{font:32px/1.4 'Caveat',cursive;color:#a66f80;margin-top:35px}
+.endnote{text-align:center;margin-top:48px;color:#bb8b96;font:24px 'Caveat',cursive}
+.controls{display:flex;justify-content:center;margin:30px auto 0}
+.replay{
+  background:#fff9f5d9;border:1px solid #dcb4be;color:#a56f7e;
+  padding:12px 24px;border-radius:30px;cursor:pointer;transition:.25s;
+}
+.replay:hover{background:#e5b7c2;color:white;transform:translateY(-2px)}
+.confetti{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:0}}
+@media(max-width:480px){
+  .stage{height:265px}.envelope-wrap{height:190px;width:min(310px,83vw)}
+  .envelope-wrap .envelope-dummy{height:100%}
+  .env-front{border-radius:4px}
+  .flap{height:110px}.seal{top:91px}
+  #letter-section{padding:24px 11px 55px}
+  .letter-copy{font-size:16px;line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<section id="intro">
+  <div class="eyebrow">A little something, just for you</div>
+  <h1 class="hero">Happy Birthday ♡</h1>
+  <p class="subtitle">There’s a little letter waiting...</p>
+
+  <div class="stage">
+    <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span>
+    <span class="sparkle s3">♡</span><span class="sparkle s4">✧</span>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0"
+         aria-label="Open your birthday envelope" onclick="openLetter()"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+      <div class="env-shadow"></div>
+      <div class="env-back"></div>
+      <div class="letter-peek">A little note for you ♡</div>
+      <div class="env-front"></div>
+      <div class="bottom-fold"></div>
+      <div class="flap">
+        <div class="flap-face"></div><div class="flap-back"></div>
+      </div>
+      <div class="seal">♥</div>
+    </div>
+  </div>
+  <div class="instruction">CLICK THE ENVELOPE TO OPEN ♡</div>
+</section>
+
+<section id="letter-section" aria-label="Birthday letter">
+  <article class="paper">
+    <span class="corner c1">✿</span><span class="corner c2">✿</span>
+    <div class="paper-date">A special day · A little letter</div>
+    <h2>To my favourite<br>birthday person ♡</h2>
+    <div class="subtitle2">A little letter, with lots of love.</div>
+
+    <div class="letter-copy">
+      <p>Dear [NAME],</p>
+      <p class="script">HAPPY BIRTHDAYYYYY!! ♡</p>
+      <p>
+        First of all, I hope you know just how special today is.
+        Another year of you being you, and honestly, the world is
+        a little more wonderful because of it.
+      </p>
+      <p>
+        I wanted to make something a little more special for you
+        than an ordinary birthday message. So, here is a tiny
+        corner of the internet that belongs entirely to you today.
+      </p>
+
+      <div class="ornament">✿　♡　✿</div>
+
+      <p>[WRITE YOUR FIRST PERSONAL PARAGRAPH HERE]</p>
+      <p>
+        You could write about a favourite memory together, a moment
+        that still makes you laugh, or one of those small things
+        about them that you hope they never stop doing.
+      </p>
+      <p>[WRITE YOUR SECOND PERSONAL PARAGRAPH HERE]</p>
+      <p>
+        I hope this next year brings you new adventures, unexpected
+        good things, lovely surprises, and plenty of reasons to be
+        excited about what comes next.
+      </p>
+
+      <div class="ornament">♡　✧　♡</div>
+
+      <p class="script">A few things I hope you never forget:</p>
+      <p>
+        You are appreciated more than you know.<br>
+        You deserve kindness, joy, and good things.<br>
+        And I’m really glad our paths crossed.
+      </p>
+      <p>[ADD MORE PERSONAL MESSAGES, STORIES OR INSIDE JOKES HERE]</p>
+      <p>
+        I could probably keep writing forever, but I'll spare you
+        from having to read an entire novel. (Although, let's be
+        honest, this is already becoming one.)
+      </p>
+
+      <div class="ornament">✿　✿　✿</div>
+
+      <p>
+        Happy birthday once again!! I hope today is filled with
+        laughter, good food, lovely surprises, and all your
+        favourite people.
+      </p>
+      <p>
+        Here's to another year of memories, growth, adventures,
+        and everything in between.
+      </p>
+      <p class="script">Have the most wonderful birthday. ♡</p>
+      <p class="signature">With lots of love,<br>[YOUR NAME] ♡</p>
+    </div>
+    <div class="endnote">made with love, just for you ♡<br>✧ · · · ✧</div>
+  </article>
+  <div class="controls">
+    <button class="replay" onclick="replayLetter()">↶ &nbsp; Close the letter</button>
+  </div>
+</section>
+
+<script>
+let isOpening = false;
+function openLetter(){
+  if(isOpening) return;
+  isOpening = true;
+  const intro = document.getElementById('intro');
+  const letter = document.getElementById('letter-section');
+  intro.classList.add('opening');
+  makeConfetti();
+
+  // Give the 3D flap and paper time to animate before transitioning.
+  window.setTimeout(()=>{
+    intro.classList.add('leaving');
+    window.setTimeout(()=>{
+      intro.style.display='none';
+      letter.classList.add('visible');
+      window.scrollTo({top:0,behavior:'instant'});
+      requestAnimationFrame(()=>letter.classList.add('show'));
+      isOpening=false;
+    },650);
+  },1150);
+}
+function replayLetter(){
+  const intro=document.getElementById('intro');
+  const letter=document.getElementById('letter-section');
+  letter.classList.remove('show');
+  window.setTimeout(()=>{
+    letter.classList.remove('visible');
+    intro.style.display='flex';
+    intro.classList.remove('opening','leaving');
+    window.scrollTo({top:0,behavior:'smooth'});
+  },450);
+}
+function makeConfetti(){
+  const symbols=['♡','✿','✧','♥','·'];
+  const colors=['#d58fa3','#edbdc8','#c8a4c1','#e7c6a5','#f4dce1'];
+  for(let i=0;i<48;i++){
+    const bit=document.createElement('span');
+    bit.className='confetti';
+    bit.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    bit.style.left=Math.random()*100+'vw';
+    bit.style.color=colors[Math.floor(Math.random()*colors.length)];
+    bit.style.fontSize=(12+Math.random()*17)+'px';
+    bit.style.setProperty('--drift',(Math.random()*160-80)+'px');
+    bit.style.animationDuration=(2.4+Math.random()*2.5)+'s';
+    document.body.appendChild(bit);
+    window.setTimeout(()=>bit.remove(),5200);
+  }
+}
+</script>
+</body>
+</html>
